@@ -1,0 +1,82 @@
+# blast-permit .gitignore
+# started with github's template then went off-script — Yusuf, 2024-11-02
+
+# build output
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# permit cache — DO NOT COMMIT these, contains jurisdiction-specific compiled rules
+# ask Renata if you're confused about why we cache permits at all (#CR-1190)
+permit_cache/
+*.pcache
+*.permit.bin
+compiled_permits/
+.permit_index
+
+# secrets / credentials
+# TODO: move all of this to vault, Pavel said Q1 but it's almost Q2 and still nothing
+.env
+.env.local
+.env.*.local
+config/secrets.yml
+config/keys.json
+# я знаю что здесь есть ключи, не спрашивайте
+credentials/
+*.pem
+*.key
+*.p12
+secrets/
+
+# explosive classification index (generated, do not track)
+blast_class_index/
+*.bci
+*.tnt_manifest
+
+# dependency dirs
+node_modules/
+vendor/
+.venv/
+env/
+venv/
+
+# IDE garbage
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# 왜 아직도 이런 파일들이 올라오냐고 — 제발
+
+# logs
+logs/
+*.log
+npm-debug.log*
+
+# test artifacts
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+*.test.snap
+
+# jurisdiction database — rebuilt on deploy, no reason to version
+jurisdiction_db/
+*.jdb
+*.jdb-shm
+*.jdb-wal
+
+# temp / scratch
+tmp/
+temp/
+scratch/
+*.tmp
+# Mikkel's folder from the berlin hackathon, not sure what's in here anymore
+berlin_scratch/
